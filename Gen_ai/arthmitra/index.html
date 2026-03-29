@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ArthMitra — AI Money Mentor for Every Indian</title>
+<!-- Include Fonts Request By the Master Prompt -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- INJECT_CSS -->
+
+</head>
+<body class="bg-liquid">
+
+<!-- API Key Modal & Button Removed for Frontend Only Demo -->
+
+<!-- Navigation -->
+<nav id="navbar" class="nav-transparent transition-all">
+  <div class="nav-logo">Arth<span class="golden-star">✦</span>Mitra</div>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#fire">FIRE Planner</a>
+    <a href="#health">Health Score</a>
+    <a href="#tax">Tax Wizard</a>
+    <a href="#mfxray">MF X-Ray</a>
+    <a href="#demo">Blog</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-outline mcp-btn" onclick="triggerGmailScanGlobal()">Scan Gmail 📧</button>
+    <a href="#ai-section" class="btn-primary magnetic-btn">Try for Free →</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-split">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge animate-in">🏆 ET AI Hackathon 2026 · Best in Finance</div>
+    <h1 class="animate-in delay-1">Your Personal<br><span class="shimmer-text">Financial Advisor</span><br>Finally Free.</h1>
+    <p class="hero-sub animate-in delay-2">95% of Indians don't have a financial plan. ArthMitra is the AI mentor that turns confused savers into confident investors — available 24/7, in your language, at zero cost.</p>
+    <div class="hero-actions animate-in delay-3">
+      <a href="#ai-section" class="btn-primary magnetic-btn">Start for Free →</a>
+      <a href="#demo" class="btn-outline magnetic-btn">Watch Demo ▶</a>
+    </div>
+    <div class="live-tickers animate-in delay-4">
+      <div class="ticker-pill"><span class="ticker-label">NIFTY</span><span id="ticker-nifty" class="ticker-val green">23,456.80</span></div>
+      <div class="ticker-pill"><span class="ticker-label">SENSEX</span><span id="ticker-sensex" class="ticker-val green">77,234.15</span></div>
+      <div class="ticker-pill"><span class="ticker-label">GOLD</span><span id="ticker-gold" class="ticker-val green">₹6,842/g</span></div>
+    </div>
+    <div class="trust-badges animate-in delay-5">
+      <span class="trust-badge">👥 14 Cr+ Users</span>
+      <span class="trust-badge">💰 ₹2.3L Avg Saved</span>
+      <span class="trust-badge">🛡️ SEBI Compliant AI</span>
+    </div>
+  </div>
+  <div class="hero-visual animate-in delay-3">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <div class="mock-chat">
+          <div class="mock-msg bot">Hello, I'm ArthMitra. Ready to plan your FIRE journey? 🔥</div>
+          <div class="mock-msg user">Yes! I want to retire by 45.</div>
+          <div class="mock-msg bot typing-indicator"><span>.</span><span>.</span><span>.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Infinite Ticker Bar -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    NIFTY 50: 23,456 ▲ | SENSEX: 77,234 ▲ | GOLD: ₹6,842 ▲ | USD/INR: 83.42 | REPO RATE: 6.50% | CPI: 4.83% | 10Y GSEC: 7.12% | NIFTY BANK: 48,230 ▲ | BITCOIN: ₹56,21,000 ▼ | CRUDE: ₹6,430 ▼ |
+    NIFTY 50: 23,456 ▲ | SENSEX: 77,234 ▲ | GOLD: ₹6,842 ▲ | USD/INR: 83.42 | REPO RATE: 6.50% | CPI: 4.83% | 10Y GSEC: 7.12% | NIFTY BANK: 48,230 ▲ | BITCOIN: ₹56,21,000 ▼ | CRUDE: ₹6,430 ▼
+  </div>
+</div>
+
+<!-- Problem Statement -->
+<section class="section problem-section">
+  <div class="strike-title animate-in">₹25,000/yr</div>
+  <p class="section-sub text-center animate-in">ArthMitra gives you the same advice. For free. In your language.</p>
+  <div class="card-grid-3">
+    <div class="card problem-card animate-in delay-1">
+      <div class="icon">🎲</div>
+      <h3>Flying Blind</h3>
+      <p>Most investors act on generic social media tips, lacking a personalized, data-driven financial plan.</p>
+    </div>
+    <div class="card problem-card animate-in delay-2">
+      <div class="icon">📞</div>
+      <h3>Advisor Gatekeeping</h3>
+      <p>Quality financial advice costs ₹25K+/yr, keeping it completely out of reach except for HNIs.</p>
+    </div>
+    <div class="card problem-card animate-in delay-3">
+      <div class="icon">🌐</div>
+      <h3>Information Overload</h3>
+      <p>Too much financial noise online, making it impossible to find clear, actionable steps for your specific scenario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tools Showcase (Bento Grid) -->
+<section id="tools" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Your Financial Arsenal</div>
+    <h2 class="section-title">Six Tools. One Mission.</h2>
+    <p class="section-sub">Everything a premium wealth manager would do — available instantly.</p>
+  </div>
+  <div class="bento-grid">
+    <div class="card bento-item large-card animate-in" onclick="location.href='#mfxray'">
+      <div class="icon glow">🔬</div>
+      <h3>MF Portfolio X-Ray</h3>
+      <p>Upload your CAMS or KFintech statement. In 10 seconds get: true XIRR, fund overlap heatmap, expense ratio drag, and an AI rebalancing plan.</p>
+      <div class="insight-badge">Avg ₹12,400 expense ratio savings found</div>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item wide-card animate-in delay-1" onclick="location.href='#fire'">
+      <div class="icon glow">🔥</div>
+      <h3>FIRE Path Planner</h3>
+      <p>Input your age, income, goals. Get a month-by-month roadmap to financial independence.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-2" onclick="location.href='#tax'">
+      <div class="icon glow">📋</div>
+      <h3>Tax Wizard</h3>
+      <p>AI finds every deduction you're missing and models the old vs. new regime with real numbers.</p>
+      <div class="insight-badge badge-red">Avg ₹1.7L deductions missed</div>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-3" onclick="location.href='#health'">
+      <div class="icon glow">💚</div>
+      <h3>Money Health Score</h3>
+      <p>A comprehensive wellness score across 6 critical financial dimensions.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-4" onclick="location.href='#couple'">
+      <div class="icon glow">💑</div>
+      <h3>Couple's Planner</h3>
+      <p>Optimize HRA, NPS, SIP splits for maximum tax efficiency entirely across both incomes.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-5" onclick="location.href='#life'">
+      <div class="icon glow">🎯</div>
+      <h3>Life Event Advisor</h3>
+      <p>Custom financial advice for specific events like receiving a bonus, inheritance, or having a new baby.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Money Health Score -->
+<section id="health" class="section bg-card">
+  <div class="split-layout">
+    <div class="left-col animate-in">
+      <div class="section-label">Money Health Score</div>
+      <h2 class="section-title">Financial Fitness in 5 Minutes</h2>
+      
+      <div class="quiz-container">
+        <!-- Quiz Steps -->
+        <div class="quiz-step active" id="quiz-step-1">
+          <label>1. Monthly Income (₹)</label>
+          <input type="range" id="q-income" min="20000" max="500000" step="5000" value="100000" oninput="updateRangeLabel('q-income', 'income-val', true); simulateHealthUpdate();">
+          <div id="income-val" class="range-val">₹1,00,000</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-2">
+          <label>2. Monthly Expenses (₹)</label>
+          <input type="range" id="q-expenses" min="10000" max="400000" step="5000" value="60000" oninput="updateRangeLabel('q-expenses', 'expenses-val', true); simulateHealthUpdate();">
+          <div id="expenses-val" class="range-val">₹60,000</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-3">
+          <label>3. Emergency Fund (Months of expenses)</label>
+          <input type="range" id="q-emergency" min="0" max="12" step="1" value="3" oninput="updateRangeLabel('q-emergency', 'emergency-val', false); simulateHealthUpdate();">
+          <div id="emergency-val" class="range-val">3 months</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-4">
+          <label>4. Term Insurance Coverage</label>
+          <select id="q-term" onchange="simulateHealthUpdate();">
+            <option value="0">None</option>
+            <option value="5">5x Income</option>
+            <option value="10" selected>10x Income</option>
+            <option value="20">20x Income</option>
+          </select>
+        </div>
+        <div class="quiz-step active" id="quiz-step-5">
+          <label>5. Equity Allocation (%)</label>
+          <input type="range" id="q-equity" min="0" max="100" step="5" value="60" oninput="updateRangeLabel('q-equity', 'equity-val', false, '%'); simulateHealthUpdate();">
+          <div id="equity-val" class="range-val">60%</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-6">
+          <label>6. EMI as % of Income</label>
+          <input type="range" id="q-emi" min="0" max="80" step="5" value="20" oninput="updateRangeLabel('q-emi', 'emi-val', false, '%'); simulateHealthUpdate();">
+          <div id="emi-val" class="range-val">20%</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-7">
+          <label>7. Years to Retirement</label>
+          <input type="range" id="q-retire" min="5" max="40" step="1" value="20" oninput="updateRangeLabel('q-retire', 'retire-val', false, ' yrs'); simulateHealthUpdate();">
+          <div id="retire-val" class="range-val">20 yrs</div>
+        </div>
+        <button class="btn-primary" onclick="generateHealthActionPlan()">Generate Action Plan &rarr;</button>
+      </div>
+    </div>
+    
+    <div class="right-col animate-in delay-2">
+      <div class="score-dashboard glass-card">
+        <div class="score-circle">
+          <svg viewBox="0 0 240 240">
+            <circle class="score-bg" cx="120" cy="120" r="100"/>
+            <circle class="score-fill" id="health-ring" cx="120" cy="120" r="100" stroke-dashoffset="188"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="health-score-txt">70<span>/100</span></div>
+            <div class="score-label" id="health-status-txt">Good Health</div>
+          </div>
+        </div>
+        
+        <div class="score-breakdown mt-4">
+           <!-- Dimension Bars -->
+           <div class="dim-row">
+             <span class="dim-name">Emergency Fund</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-emergency" style="width:50%"></div></div>
+             <span class="dim-val" id="val-emergency">10/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Insurance Coverage</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-insurance" style="width:75%"></div></div>
+             <span class="dim-val" id="val-insurance">11/15</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Investment Diversity</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-diversity" style="width:90%"></div></div>
+             <span class="dim-val" id="val-diversity">18/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Debt Health</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-debt" style="width:100%"></div></div>
+             <span class="dim-val" id="val-debt">20/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Retirement Readiness</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-retirement" style="width:70%"></div></div>
+             <span class="dim-val" id="val-retirement">11/15</span>
+           </div>
+        </div>
+        
+        <div id="health-ai-insight" class="ai-insight-box mt-4 hidden">
+          <!-- Populated by Claude -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRE Planner -->
+<section id="fire" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">FIRE Path Planner</div>
+    <h2 class="section-title">Your Roadmap to Freedom</h2>
+  </div>
+  <div class="split-layout">
+    <div class="left-col form-card card animate-in delay-1">
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Current Age</label>
+          <input type="number" id="fire-age" value="30">
+        </div>
+        <div class="input-group">
+          <label>Target Retirement Age</label>
+          <input type="number" id="fire-target-age" value="50">
+        </div>
+        <div class="input-group">
+          <label>Monthly Income (₹)</label>
+          <input type="number" id="fire-income" value="150000">
+        </div>
+        <div class="input-group">
+          <label>Monthly Expenses (₹)</label>
+          <input type="number" id="fire-expenses" value="75000">
+        </div>
+        <div class="input-group">
+          <label>Current Corpus (₹)</label>
+          <input type="number" id="fire-corpus" value="1500000">
+        </div>
+        <div class="input-group">
+          <label>Expected Equity Return (%)</label>
+          <input type="number" id="fire-return" value="12">
+        </div>
+        <div class="input-group">
+          <label>Inflation (%)</label>
+          <input type="number" id="fire-inflation" value="6">
+        </div>
+      </div>
+      <button class="btn-primary magnetic-btn mt-4 w-100" onclick="triggerFIRE()">Calculate My FIRE Plan &rarr;</button>
+    </div>
+    <div class="right-col animate-in delay-2">
+      <div class="dashboard-metrics">
+        <div class="metric-card">
+          <div class="label">FIRE Target Corpus</div>
+          <div class="value counter" data-target="24000000" data-prefix="₹">₹2.4 Cr</div>
+        </div>
+        <div class="metric-card highlight-metric">
+          <div class="label">Monthly SIP Required</div>
+          <div class="value counter" id="fire-sip-res" data-target="38500" data-prefix="₹">₹38,500</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Achievability</div>
+          <div class="value green" id="fire-status">On Track ✓</div>
+        </div>
+      </div>
+      <div class="chart-container mt-4 glass-card p-4">
+        <canvas id="fireChart"></canvas>
+      </div>
+      <div class="action-buttons mt-4 flex-gap">
+        <button class="btn-primary" onclick="scheduleFIRECalendar()">Schedule SIP Reminder 📅</button>
+        <button class="btn-outline" onclick="getFireChatAdvice()">Ask AI For Optimization 🤖</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tax Wizard -->
+<section id="tax" class="section bg-card">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Tax Wizard</div>
+    <h2 class="section-title">Stop Overpaying Tax.</h2>
+  </div>
+  
+  <div class="tabs-container animate-in delay-1">
+    <div class="tab-headers">
+      <div class="tab-btn active" onclick="switchTaxTab(1)">Input & Extract</div>
+      <div class="tab-btn" onclick="switchTaxTab(2)">Old vs New Analysis</div>
+      <div class="tab-btn" onclick="switchTaxTab(3)">Action Plan</div>
+    </div>
+    
+    <div class="tab-content active" id="tax-tab-1">
+      <div class="split-layout">
+        <div>
+           <h3>Import using AI</h3>
+           <p>Let ArthMitra securely scan your Gmail for Form 16, rent receipts, and 80C investment proofs to auto-fill your profile.</p>
+           <button class="btn-primary mt-2" onclick="simulateTaxGmailImport()">Scan Gmail for Tax Proofs 📧</button>
+        </div>
+        <div>
+          <h3>Manual Entry</h3>
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Gross Salary</label><input type="number" id="tax-salary" value="1800000">
+            </div>
+            <div class="input-group">
+              <label>80C (PPF/ELSS)</label><input type="number" id="tax-80c" value="150000">
+            </div>
+            <div class="input-group">
+               <label>NPS (80CCD)</label><input type="number" id="tax-nps" value="0">
+            </div>
+            <div class="input-group">
+               <label>Health Ins. (80D)</label><input type="number" id="tax-80d" value="25000">
+            </div>
+          </div>
+          <button class="btn-outline mt-4" onclick="switchTaxTab(2); calculateTaxRegimes();">Compare Regimes →</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="tax-tab-2">
+      <div class="split-layout">
+        <div class="regime-card old-regime glass-card winner-card">
+          <div class="badge-winner">✓ BETTER</div>
+          <h3>Old Regime</h3>
+          <div class="tax-rows">
+            <div class="row"><span>Gross Income</span><span>₹18,00,000</span></div>
+            <div class="row text-green"><span>Total Deductions</span><span>- ₹2,25,000</span></div>
+            <div class="row"><span>Taxable</span><span>₹15,75,000</span></div>
+            <div class="row tax-final text-red"><span>Tax Payable</span><span id="tax-old-val">₹2,88,600</span></div>
+          </div>
+        </div>
+        <div class="regime-card new-regime glass-card">
+          <h3>New Regime (2024-25)</h3>
+          <div class="tax-rows">
+            <div class="row"><span>Gross Income</span><span>₹18,00,000</span></div>
+            <div class="row"><span>Std Deduction</span><span>- ₹75,000</span></div>
+            <div class="row"><span>Taxable</span><span>₹17,25,000</span></div>
+            <div class="row tax-final text-red"><span>Tax Payable</span><span id="tax-new-val">₹2,96,400</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="winner-banner mt-4 glass-card text-center">
+        <h2 class="text-green">Old Regime Saves You <span id="tax-diff">₹7,800</span>!</h2>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="tax-tab-3">
+      <div class="action-list">
+        <div class="action-item warning-bg p-4 border-radius">
+          <h4 class="text-red">⚠️ Recommendation 1: Max out NPS (80CCD1B)</h4>
+          <p>You have contributed ₹0 to NPS. Contributing ₹50,000 can save you an additional <strong>₹15,600</strong> in taxes at your 30% slab rate.</p>
+        </div>
+        <div class="action-item p-4 border-radius mt-2" style="background:var(--bg-mid);">
+          <h4 class="text-gold">Recommendation 2: HRA Optimization</h4>
+          <p>If you live with your parents in an owned home, you can pay them rent to claim HRA exemptions legally and save up to ₹40,000.</p>
+        </div>
+      </div>
+      <button class="btn-primary mt-4" onclick="scheduleTaxCalendar()">Schedule Tax Planning Reminder 📅</button>
+    </div>
+  </div>
+</section>
+
+<!-- MF X-Ray -->
+<section id="mfxray" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">MF Portfolio X-Ray</div>
+    <h2 class="section-title">Your Mutual Funds. Decoded.</h2>
+  </div>
+  
+  <div class="xray-container glass-card p-4 animate-in delay-1">
+    <!-- State 1: Upload -->
+    <div id="xray-state-1">
+      <div class="upload-zone text-center p-5 cursor-pointer">
+        <div class="icon big">📄</div>
+        <h3>Upload CAMS / KFintech Statement</h3>
+        <p class="text-muted">Drag & drop your PDF statement. Encrypted locally.</p>
+        <button class="btn-outline mt-3" onclick="triggerXrayProcessing()">Upload manually &rarr;</button>
+        <br><br>
+        <span class="text-muted">OR</span><br><br>
+        <button class="btn-primary mcp-btn" onclick="scanGmailForInvestments()">Scan My Gmail for Investments 📧</button>
+      </div>
+    </div>
+    
+    <!-- State 2: Processing -->
+    <div id="xray-state-2" class="hidden text-center p-5">
+      <div class="loader-ring mx-auto mb-4"></div>
+      <h3 id="xray-progress-text">Analyzing Portfolio...</h3>
+      <div class="progress-bar-container mt-3">
+        <div class="progress-bar-fill" id="xray-progress-fill"></div>
+      </div>
+    </div>
+    
+    <!-- State 3: Result Dashboard -->
+    <div id="xray-state-3" class="hidden">
+      <div class="metrics-grid mb-4">
+         <div class="metric-card">
+           <div class="label">Total Value</div>
+           <div class="value">₹11.4L</div>
+         </div>
+         <div class="metric-card">
+           <div class="label">True XIRR</div>
+           <div class="value text-green">23.6%</div>
+         </div>
+         <div class="metric-card">
+           <div class="label">Expense Drag</div>
+           <div class="value text-red">0.98%</div>
+         </div>
+      </div>
+      
+      <div class="split-layout">
+        <div class="overlap-matrix-container">
+          <h4>Fund Overlap Heatmap</h4>
+          <table class="overlap-table mt-3 w-100 table-responsive text-sm">
+            <tr><th></th><th>Mirae</th><th>PPFAS</th><th>HDFC</th></tr>
+            <tr><td>Mirae</td><td>-</td><td class="bg-red">67%</td><td class="bg-gold">34%</td></tr>
+            <tr><td>PPFAS</td><td class="bg-red">67%</td><td>-</td><td class="bg-green">18%</td></tr>
+            <tr><td>HDFC</td><td class="bg-gold">34%</td><td class="bg-green">18%</td><td>-</td></tr>
+          </table>
+          <p class="text-red mt-2 text-xs">⚠️ Mirae & PPFAS have 67% stock overlap (concentration risk).</p>
+        </div>
+        
+        <div class="ai-rebalance glass-card p-3">
+          <h4 class="text-gold">🤖 AI Rebalancing Plan</h4>
+          <p class="mt-2 text-sm text-muted" id="claude-xray-output">
+             Claude suggests: Switch 50% Mirae Large Cap to UTI Nifty 50 Index. 
+             Rationale: Lower expense ratio by 0.70%, identical benchmark matching. Save ~₹8,400/yr.
+          </p>
+          <button class="btn-primary mt-3 w-100" onclick="scheduleXrayCalendar()">Schedule Quarterly Review 📅</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Mentor Chat (The Centerpiece) -->
+<section id="ai-section" class="section bg-card">
+  <div class="ai-chat-wrapper animate-in">
+    <div class="chat-header">
+      <div class="avatar glow">🤖</div>
+      <div class="header-text">
+        <h3>ArthMitra Live Assitant</h3>
+        <p>Powered by Claude Sonnet  ·  Expert in Indian Tax & Finance</p>
+      </div>
+    </div>
+    
+    <div class="chat-history" id="chat-history">
+      <div class="message bot">
+        Namaste! 🙏 I'm ArthMitra. I can help you with FIRE planning, mutual fund analysis, Sip math, taxes, and more. What's on your mind today?
+      </div>
+    </div>
+    
+    <div class="quick-prompts" id="quick-prompts">
+      <button onclick="sendPredefined('Calculate my FIRE number. I am 30, earning ₹15L/year, expenses ₹8L/year.')">🔥 My FIRE Number</button>
+      <button onclick="sendPredefined('Should I choose old or new tax regime for ₹18L income?')">📋 Old vs New Tax Regime</button>
+      <button onclick="sendPredefined('I have a ₹50,000 bonus. Where to invest?')">💰 Invest My Bonus</button>
+      <button onclick="sendPredefined('What SIP amount to save ₹1 Cr in 15 years?')">📈 SIP Calculator</button>
+    </div>
+    
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask anything about mutual funds, SIPs, taxes...">
+      <button id="chat-send" onclick="sendChatMessage()">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Real People. Real Results.</div>
+    <h2 class="section-title">Indians Who Found Direction</h2>
+  </div>
+  <div class="card-grid-3">
+    <div class="testimonial-card glass-card animate-in delay-1">
+      <div class="quote-mark">“</div>
+      <p>Found ₹1.7L in missed deductions my CA had missed for 3 years. The tax wizard is unreal.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Rahul" class="avatar-sm">
+        <div class="author-details">
+          <h4>Rahul Sharma</h4>
+          <span class="text-xs text-muted">Software Engineer, Pune</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card animate-in delay-2">
+      <div class="quote-mark">“</div>
+      <p>MF X-Ray showed 71% fund overlap. Restructured portfolio, saving ₹12,000/yr in hidden fees.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&h=100&fit=crop&crop=face" alt="Priya" class="avatar-sm">
+        <div class="author-details">
+          <h4>Priya Nair</h4>
+          <span class="text-xs text-muted">Marketing Manager, BLR</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card animate-in delay-3">
+      <div class="quote-mark">“</div>
+      <p>FIRE planner showed me I can retire at 47. Increased SIP by ₹8K/month that same day.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt="Vikram" class="avatar-sm">
+        <div class="author-details">
+           <h4>Vikram Joshi</h4>
+           <span class="text-xs text-muted">Business Owner, AMD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Impact -->
+<section class="section bg-deepest stats-section">
+  <div class="card-grid-4 text-center">
+    <div class="stat-box animate-in delay-1">
+      <h2 class="text-gold counter" data-target="230000" data-prefix="₹">₹2.3L</h2>
+      <p>Avg Saved/Year</p>
+    </div>
+    <div class="stat-box animate-in delay-2">
+      <h2 class="text-gold">4.8/5</h2>
+      <p>User Rating</p>
+    </div>
+    <div class="stat-box animate-in delay-3">
+      <h2 class="text-gold counter" data-target="14" data-suffix=" Cr+">14 Cr+</h2>
+      <p>Indians Impacted</p>
+    </div>
+    <div class="stat-box animate-in delay-4">
+      <h2 class="text-gold">₹0</h2>
+      <p>Cost Forever</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Arth<span class="golden-star">✦</span>Mitra</div>
+      <p class="text-sm mt-3 text-muted">India's first AI-powered personal finance mentor. Making financial advice accessible to every Indian.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Tools</h4>
+      <a href="#mfxray">MF X-Ray</a>
+      <a href="#fire">FIRE Planner</a>
+      <a href="#health">Health Score</a>
+    </div>
+    <div class="footer-links">
+      <h4>Learn</h4>
+      <a href="#">SIP Calculator</a>
+      <a href="#">Tax Planning 101</a>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5 bt border-dark pt-3 text-xs text-muted d-flex justify-between">
+    <p>© 2026 ArthMitra · ET AI Hackathon · For Educational Purposes · Not SEBI Registered</p>
+    <div class="badges"><span class="badge text-black bg-gold">ET</span> <span class="badge text-black bg-gold">Claude</span> <span class="badge text-black bg-gold">Anthropic</span></div>
+  </div>
+</footer>
+
+<!-- Floating Action Button -->
+<button class="fab" onclick="document.getElementById('chat-input').focus(); window.scrollTo(0, document.getElementById('ai-section').offsetTop)">💬</button>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- INJECT_JS -->
+
+</body>
+</html>

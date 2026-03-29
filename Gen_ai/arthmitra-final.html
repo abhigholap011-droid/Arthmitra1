@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ArthMitra — AI Money Mentor for Every Indian</title>
+<!-- Include Fonts Request By the Master Prompt -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --gold: #D4A853; --gold-light: #F0C96B; --gold-pale: rgba(212, 168, 83, 0.08); --gold-glow: rgba(212, 168, 83, 0.25);
+  --bg-deepest: #0A0806; --bg-deep: #0F0C08; --bg-mid: #161008; --bg-surface: #1E1610; --bg-card: #252010;
+  --text-primary: #F5EDD8; --text-secondary: rgba(245, 237, 216, 0.65); --text-muted: rgba(245, 237, 216, 0.35);
+  --green: #2ECC71; --green-dim: rgba(46, 204, 113, 0.15); --red: #E74C3C; --blue: #3498DB;
+  --border: rgba(212, 168, 83, 0.12); --border-bright: rgba(212, 168, 83, 0.35); --shadow-gold: 0 0 40px rgba(212, 168, 83, 0.15);
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.4); --glow-sm: 0 0 20px rgba(212, 168, 83, 0.2); --glow-lg: 0 0 60px rgba(212, 168, 83, 0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cabinet Grotesk', sans-serif; background-color: var(--bg-deepest); color: var(--text-primary); overflow-x: hidden; }
+h1, h2, h3, .quote-mark, .nav-logo { font-family: 'Cormorant Garamond', serif; }
+.text-gold { color: var(--gold); } .text-green { color: var(--green); } .text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); } .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; }
+.text-center { text-align: center; } .w-100 { width: 100%; } .mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; } .mt-4 { margin-top: 1.5rem; } .mt-5 { margin-top: 2rem; }
+.p-3 { padding: 1rem; } .p-4 { padding: 1.5rem; } .p-5 { padding: 2rem; } .hidden { display: none !important; }
+.bg-liquid { background: radial-gradient(ellipse at 20% 50%, rgba(212,168,83,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(46,204,113,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(212,168,83,0.05) 0%, transparent 50%), var(--bg-deepest); background-size: 200% 200%; animation: liquidShift 12s ease infinite alternate; }
+@keyframes liquidShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.bg-card { background-color: var(--bg-deep); } .bg-deepest { background-color: var(--bg-deepest); }
+.glass-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(10, 8, 6, 0.8); backdrop-filter: blur(12px); }
+.modal-content { background: rgba(22, 16, 8, 0.85); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(212, 168, 83, 0.15); box-shadow: 0 32px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212,168,83,0.1); padding: 2rem; border-radius: 1rem; max-width: 400px; width: 90%; }
+.modal-content input { width: 100%; padding: 0.75rem; margin: 1rem 0; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); border-radius: 0.5rem; }
+.floating-gear { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 2000; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 50%; width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card); transition: all 0.3s ease; }
+.floating-gear:hover { border-color: var(--gold); transform: rotate(45deg); }
+
+.btn-primary, .btn-outline { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; font-family: 'Cabinet Grotesk', sans-serif; font-weight: 600; border-radius: 2rem; cursor: pointer; text-decoration: none; transition: all 0.3s ease; border: none; }
+.btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--bg-deepest); box-shadow: var(--shadow-gold); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow-lg); }
+.btn-outline { background: transparent; border: 1px solid var(--border-bright); color: var(--gold); }
+.btn-outline:hover { background: var(--gold-pale); border-color: var(--gold); }
+.magnetic-btn { display: inline-block; will-change: transform; transition: transform 0.1s linear; }
+input, select { font-family: 'JetBrains Mono', monospace; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); padding: 0.75rem; border-radius: 0.5rem; width: 100%; outline: none; transition: border-color 0.3s; }
+input:focus, select:focus { border-color: var(--gold); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 6px; background: var(--bg-surface); border-radius: 3px; border: 1px solid var(--border); padding: 0; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--gold); cursor: pointer; box-shadow: 0 0 10px var(--gold-glow); }
+nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; transition: all 0.3s ease; }
+.nav-transparent { background: transparent; }
+.nav-scrolled { background: rgba(15, 12, 8, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1rem 4rem; }
+.nav-logo { font-size: 1.8rem; font-weight: 700; font-style: italic; color: var(--text-primary); }
+.golden-star { color: var(--gold); font-size: 1.2rem; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; margin: 0 1.5rem; transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-actions { display: flex; gap: 1rem; }
+.hero-split { min-height: 100vh; display: flex; align-items: center; padding: 0 4rem; position: relative; overflow: hidden; }
+#particle-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.hero-content { flex: 1; max-width: 600px; z-index: 10; }
+.hero-badge { display: inline-block; padding: 0.4rem 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border-bright); border-radius: 2rem; background: var(--gold-pale); color: var(--gold); margin-bottom: 1.5rem; font-weight: 700; }
+.hero-content h1 { font-size: 5.5rem; line-height: 1; margin-bottom: 1.5rem; font-weight: 400; }
+.shimmer-text { background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite; font-style: italic; }
+@keyframes shimmer { to { background-position: 200% center; } }
+.hero-sub { font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; margin-bottom: 3rem; }
+.live-tickers { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.ticker-pill { background: var(--bg-surface); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; display: flex; gap: 0.5rem; align-items: center; }
+.ticker-label { color: var(--text-muted); }
+.trust-badges { display: flex; gap: 1.5rem; color: var(--text-secondary); font-size: 0.85rem; }
+
+.hero-visual { flex: 1; display: flex; justify-content: center; position: relative; z-index: 1; }
+.phone-mockup { width: 300px; height: 600px; border: 4px solid var(--border-bright); border-radius: 2.5rem; padding: 0.5rem; background: var(--bg-deep); box-shadow: var(--shadow-gold), 0 32px 64px rgba(0,0,0,0.6); position: relative; transform: perspective(1000px) rotateY(-10deg) rotateX(5deg); animation: floatPhone 4s ease-in-out infinite; }
+@keyframes floatPhone { 0%, 100% { transform: perspective(1000px) rotateY(-10deg) rotateX(5deg) translateY(0); } 50% { transform: perspective(1000px) rotateY(-10deg) rotateX(5deg) translateY(-15px); } }
+.phone-mockup::after { content: ''; position: absolute; inset: -40px; background: radial-gradient(circle, var(--gold-glow) 0%, transparent 60%); z-index: -1; filter: blur(30px); }
+.phone-screen { width: 100%; height: 100%; background: var(--bg-surface); border-radius: 2rem; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; }
+.mock-chat .mock-msg { padding: 0.75rem; border-radius: 1rem; margin-bottom: 0.5rem; font-size: 0.85rem; max-width: 85%; }
+.mock-msg.user { background: var(--gold-pale); color: var(--gold-light); align-self: flex-end; margin-left: auto; border-bottom-right-radius: 0; }
+.mock-msg.bot { background: var(--bg-card); color: var(--text-primary); border-bottom-left-radius: 0; }
+.ticker-bar { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; overflow: hidden; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--gold); }
+.ticker-track { display: inline-block; animation: scrollTicker 30s linear infinite; }
+@keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.section { padding: 6rem 4rem; }
+.section-label { color: var(--gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem; }
+.section-title { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; font-weight: 400; }
+.section-sub { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem; padding: 2rem; transition: all 0.3s ease; position: relative; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--border-bright), 0 0 30px rgba(212,168,83,0.12), inset 0 1px 0 rgba(212,168,83,0.08); }
+.card .icon { font-size: 2rem; margin-bottom: 1rem; }
+.card .icon.glow { text-shadow: var(--glow-sm); }
+.card h3 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 0.75rem; font-weight: 700; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.card-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 1.5rem; }
+.bento-item { display: flex; flex-direction: column; cursor: pointer; }
+.bento-item.large-card { grid-column: span 2; grid-row: span 2; }
+.bento-item.wide-card { grid-column: span 2; grid-row: span 1; }
+.insight-badge { background: var(--gold-pale); color: var(--gold); padding: 0.3rem 0.6rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; width: fit-content; margin-top: auto; margin-bottom: 1rem; }
+.badge-red { background: var(--red-dim); color: var(--red); }
+.btn-text { background: transparent; border: none; color: var(--text-muted); font-weight: 600; cursor: pointer; align-self: flex-start; margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+.bento-item:hover .btn-text { color: var(--gold); }
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.quiz-container { background: var(--bg-surface); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border); }
+.quiz-step { margin-bottom: 1.5rem; }
+.quiz-step label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--gold); }
+.range-val { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; text-align: right; }
+.score-dashboard { text-align: center; }
+.score-circle { position: relative; width: 240px; height: 240px; margin: 0 auto; }
+svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.score-bg { fill: none; stroke: var(--bg-surface); stroke-width: 12; }
+.score-fill { fill: none; stroke: var(--gold); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 628; transition: stroke-dashoffset 1s ease; }
+.score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; line-height: 1; color: var(--gold); }
+.score-num span { font-size: 1.5rem; color: var(--text-muted); }
+.score-label { font-size: 0.85rem; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-top: 0.5rem; color: var(--green); }
+.dim-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.85rem; }
+.dim-name { flex: 0 0 140px; text-align: left; }
+.dim-bar-bg { flex: 1; height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden; }
+.dim-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 3px; transition: width 1s ease; }
+.dim-val { flex: 0 0 50px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
+.ai-insight-box { background: var(--gold-pale); border: 1px solid var(--border); padding: 1rem; border-radius: 0.5rem; font-size: 0.85rem; color: var(--gold-light); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.input-group label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 0.5rem; }
+.dashboard-metrics { display: flex; gap: 1rem; }
+.metric-card { flex: 1; background: var(--bg-surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 1rem; }
+.metric-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 0.5rem; }
+.metric-card .value { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+.highlight-metric { border-color: var(--gold); background: var(--gold-pale); }
+.highlight-metric .value { color: var(--gold); }
+.chart-container { height: 300px; width: 100%; border: 1px solid var(--border); border-radius: 1rem; }
+.flex-gap { display: flex; gap: 1rem; }
+.tabs-container { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--bg-card); }
+.tab-headers { display: flex; border-bottom: 1px solid var(--border); background: var(--bg-surface); }
+.tab-btn { flex: 1; text-align: center; padding: 1rem; cursor: pointer; font-weight: 600; transition: background 0.3s; color: var(--text-muted); border-right: 1px solid var(--border); }
+.tab-btn:last-child { border-right: none; }
+.tab-btn.active { color: var(--gold); border-bottom: 2px solid var(--gold); background: var(--bg-card); }
+.tab-content { padding: 3rem; display: none; }
+.tab-content.active { display: block; }
+.regime-card { flex: 1; border: 1px solid var(--border); padding: 2rem; border-radius: 1rem; position: relative; }
+.winner-card { border-color: var(--green); box-shadow: inset 0 0 20px var(--green-dim); }
+.badge-winner { position: absolute; top: 1rem; right: 1rem; background: var(--green); color: var(--bg-deepest); padding: 0.25rem 0.5rem; font-size: 0.7rem; font-weight: 700; border-radius: 0.5rem; }
+.tax-rows { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.tax-rows .row { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; }
+.tax-rows .row:last-child { border-bottom: none; }
+.tax-final { font-size: 1.1rem !important; font-weight: 700; margin-top: 1rem; border-top: 1px solid var(--border) !important; padding-top: 1rem; }
+.winner-banner { border: 1px solid var(--green); padding: 1.5rem; border-radius: 1rem; background: var(--green-dim); }
+.action-item { margin-bottom: 1rem; border: 1px solid var(--border); }
+.warning-bg { background: var(--red-dim); border-color: var(--red); }
+.border-radius { border-radius: 0.5rem; }
+.upload-zone { border: 2px dashed var(--border-bright); border-radius: 1rem; background: var(--bg-surface); transition: all 0.3s; }
+.upload-zone:hover { border-color: var(--gold); background: var(--gold-pale); }
+.icon.big { font-size: 3rem; margin-bottom: 1rem; }
+.cursor-pointer { cursor: pointer; }
+.loader-ring { width: 50px; height: 50px; border: 4px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.progress-bar-container { width: 100%; height: 6px; background: var(--bg-deepest); border-radius: 3px; overflow: hidden; }
+.progress-bar-fill { width: 0%; height: 100%; background: var(--gold); transition: width 0.3s ease; }
+.overlap-table th, .overlap-table td { padding: 0.5rem; text-align: center; border: 1px solid var(--border); }
+.bg-red { background: rgba(231, 76, 60, 0.2); color: var(--red); }
+.bg-gold { background: rgba(212, 168, 83, 0.2); color: var(--gold); }
+.bg-green { background: rgba(46, 204, 113, 0.2); color: var(--green); }
+.ai-chat-wrapper { max-width: 800px; margin: 0 auto; background: var(--bg-deepest); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; height: 600px; box-shadow: var(--shadow-card); }
+.chat-header { padding: 1.5rem; background: var(--bg-surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; }
+.chat-header .avatar { font-size: 2rem; background: var(--gold-pale); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border-bright); }
+.chat-header h3 { font-size: 1.25rem; font-family: 'Cabinet Grotesk', sans-serif; margin-bottom: 0.2rem; }
+.chat-header p { font-size: 0.75rem; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+.chat-history { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+.message { max-width: 80%; padding: 1rem 1.25rem; border-radius: 1rem; font-size: 0.95rem; line-height: 1.5; }
+.message.bot { align-self: flex-start; background: var(--bg-surface); border: 1px solid var(--border); border-bottom-left-radius: 0; color: var(--text-primary); }
+.message.user { align-self: flex-end; background: var(--gold-pale); border: 1px solid var(--border-bright); color: var(--gold); border-bottom-right-radius: 0; }
+.message strong { color: var(--gold-light); }
+.quick-prompts { padding: 0.5rem 1.5rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; border-top: 1px solid var(--border); background: var(--bg-deep); }
+.quick-prompts button { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 2rem; cursor: pointer; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; }
+.quick-prompts button:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+.chat-input-area { padding: 1rem 1.5rem; background: var(--bg-surface); border-top: 1px solid var(--border); display: flex; gap: 1rem; }
+.chat-input-area input { flex: 1; background: var(--bg-deepest); border-radius: 2rem; padding: 0.75rem 1.5rem; font-family: 'Cabinet Grotesk', sans-serif; }
+#chat-send { background: var(--gold); color: var(--bg-deepest); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; font-size: 1.25rem; cursor: pointer; transition: background 0.3s; }
+#chat-send:hover { background: var(--gold-light); transform: scale(1.05); }
+.typing-indicator span { display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin: 0 2px; animation: bounce 1.4s infinite ease-in-out both; }
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+.testimonial-card { position: relative; padding: 2.5rem 2rem; }
+.quote-mark { position: absolute; top: -1rem; left: 1rem; font-size: 6rem; color: var(--gold-pale); line-height: 1; pointer-events: none; }
+.testimonial-card p { font-size: 1rem; font-style: italic; line-height: 1.6; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+.author-info { display: flex; align-items: center; gap: 1rem; }
+.avatar-sm { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.author-details h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+.stats-section { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stat-box h2 { font-size: 3rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 0.5rem; }
+.stat-box p { color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; font-weight: 600; }
+.footer { padding: 4rem 4rem 2rem; background: var(--bg-deepest); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+.footer-links h4 { color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; margin-bottom: 1rem; }
+.footer-links a { display: block; color: var(--text-secondary); text-decoration: none; margin-bottom: 0.75rem; font-size: 0.9rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.badges .badge { padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-left: 0.5rem; }
+.text-black { color: #000; }
+.bg-gold { background: var(--gold); }
+.d-flex { display: flex; }
+.justify-between { justify-content: space-between; }
+.bt { border-top: 1px solid var(--border); }
+.pt-3 { padding-top: 1rem; }
+.fab { position: fixed; bottom: 2rem; right: 2rem; width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #000; border: none; cursor: pointer; box-shadow: 0 0 0 0 rgba(212,168,83,0.7); animation: pulse-gold 2s infinite; z-index: 900; transition: transform 0.3s; }
+.fab:hover { transform: scale(1.1); }
+@keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212,168,83,0.7); } 70% { box-shadow: 0 0 0 20px rgba(212,168,83,0); } 100% { box-shadow: 0 0 0 0 rgba(212,168,83,0); } }
+#toast-container { position: fixed; bottom: 2rem; left: 2rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast { background: var(--bg-surface); border: 1px solid var(--gold); color: var(--text-primary); padding: 1rem 1.5rem; border-radius: 0.5rem; box-shadow: var(--shadow-card); animation: slideIn 0.3s ease forwards, fadeOut 0.5s 3.5s forwards; font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; }
+@keyframes slideIn { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.animate-in { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-in.delay-1 { transition-delay: 80ms; }
+.animate-in.delay-2 { transition-delay: 160ms; }
+.animate-in.delay-3 { transition-delay: 240ms; }
+.animate-in.delay-4 { transition-delay: 320ms; }
+.animate-in.delay-5 { transition-delay: 400ms; }
+.is-visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 900px) {
+  .hero-split, .split-layout { grid-template-columns: 1fr; flex-direction: column; }
+  .phone-mockup { display: none; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-item.large-card, .bento-item.wide-card { grid-column: span 1; }
+  .card-grid-3, .card-grid-4, .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  nav { padding: 1rem; }
+  .nav-links { display: none; }
+  .section { padding: 4rem 1.5rem; }
+  .hero-content h1 { font-size: 2.8rem; }
+}
+
+</style>
+
+</head>
+<body class="bg-liquid">
+
+<!-- API Key Modal & Button Removed for Frontend Only Demo -->
+
+<!-- Navigation -->
+<nav id="navbar" class="nav-transparent transition-all">
+  <div class="nav-logo">Arth<span class="golden-star">✦</span>Mitra</div>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#fire">FIRE Planner</a>
+    <a href="#health">Health Score</a>
+    <a href="#tax">Tax Wizard</a>
+    <a href="#mfxray">MF X-Ray</a>
+    <a href="#demo">Blog</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-outline mcp-btn" onclick="triggerGmailScanGlobal()">Scan Gmail 📧</button>
+    <a href="#ai-section" class="btn-primary magnetic-btn">Try for Free →</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-split">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge animate-in">🏆 ET AI Hackathon 2026 · Best in Finance</div>
+    <h1 class="animate-in delay-1">Your Personal<br><span class="shimmer-text">Financial Advisor</span><br>Finally Free.</h1>
+    <p class="hero-sub animate-in delay-2">95% of Indians don't have a financial plan. ArthMitra is the AI mentor that turns confused savers into confident investors — available 24/7, in your language, at zero cost.</p>
+    <div class="hero-actions animate-in delay-3">
+      <a href="#ai-section" class="btn-primary magnetic-btn">Start for Free →</a>
+      <a href="#demo" class="btn-outline magnetic-btn">Watch Demo ▶</a>
+    </div>
+    <div class="live-tickers animate-in delay-4">
+      <div class="ticker-pill"><span class="ticker-label">NIFTY</span><span id="ticker-nifty" class="ticker-val green">23,456.80</span></div>
+      <div class="ticker-pill"><span class="ticker-label">SENSEX</span><span id="ticker-sensex" class="ticker-val green">77,234.15</span></div>
+      <div class="ticker-pill"><span class="ticker-label">GOLD</span><span id="ticker-gold" class="ticker-val green">₹6,842/g</span></div>
+    </div>
+    <div class="trust-badges animate-in delay-5">
+      <span class="trust-badge">👥 14 Cr+ Users</span>
+      <span class="trust-badge">💰 ₹2.3L Avg Saved</span>
+      <span class="trust-badge">🛡️ SEBI Compliant AI</span>
+    </div>
+  </div>
+  <div class="hero-visual animate-in delay-3">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <div class="mock-chat">
+          <div class="mock-msg bot">Hello, I'm ArthMitra. Ready to plan your FIRE journey? 🔥</div>
+          <div class="mock-msg user">Yes! I want to retire by 45.</div>
+          <div class="mock-msg bot typing-indicator"><span>.</span><span>.</span><span>.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Infinite Ticker Bar -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    NIFTY 50: 23,456 ▲ | SENSEX: 77,234 ▲ | GOLD: ₹6,842 ▲ | USD/INR: 83.42 | REPO RATE: 6.50% | CPI: 4.83% | 10Y GSEC: 7.12% | NIFTY BANK: 48,230 ▲ | BITCOIN: ₹56,21,000 ▼ | CRUDE: ₹6,430 ▼ |
+    NIFTY 50: 23,456 ▲ | SENSEX: 77,234 ▲ | GOLD: ₹6,842 ▲ | USD/INR: 83.42 | REPO RATE: 6.50% | CPI: 4.83% | 10Y GSEC: 7.12% | NIFTY BANK: 48,230 ▲ | BITCOIN: ₹56,21,000 ▼ | CRUDE: ₹6,430 ▼
+  </div>
+</div>
+
+<!-- Problem Statement -->
+<section class="section problem-section">
+  <div class="strike-title animate-in">₹25,000/yr</div>
+  <p class="section-sub text-center animate-in">ArthMitra gives you the same advice. For free. In your language.</p>
+  <div class="card-grid-3">
+    <div class="card problem-card animate-in delay-1">
+      <div class="icon">🎲</div>
+      <h3>Flying Blind</h3>
+      <p>Most investors act on generic social media tips, lacking a personalized, data-driven financial plan.</p>
+    </div>
+    <div class="card problem-card animate-in delay-2">
+      <div class="icon">📞</div>
+      <h3>Advisor Gatekeeping</h3>
+      <p>Quality financial advice costs ₹25K+/yr, keeping it completely out of reach except for HNIs.</p>
+    </div>
+    <div class="card problem-card animate-in delay-3">
+      <div class="icon">🌐</div>
+      <h3>Information Overload</h3>
+      <p>Too much financial noise online, making it impossible to find clear, actionable steps for your specific scenario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tools Showcase (Bento Grid) -->
+<section id="tools" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Your Financial Arsenal</div>
+    <h2 class="section-title">Six Tools. One Mission.</h2>
+    <p class="section-sub">Everything a premium wealth manager would do — available instantly.</p>
+  </div>
+  <div class="bento-grid">
+    <div class="card bento-item large-card animate-in" onclick="location.href='#mfxray'">
+      <div class="icon glow">🔬</div>
+      <h3>MF Portfolio X-Ray</h3>
+      <p>Upload your CAMS or KFintech statement. In 10 seconds get: true XIRR, fund overlap heatmap, expense ratio drag, and an AI rebalancing plan.</p>
+      <div class="insight-badge">Avg ₹12,400 expense ratio savings found</div>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item wide-card animate-in delay-1" onclick="location.href='#fire'">
+      <div class="icon glow">🔥</div>
+      <h3>FIRE Path Planner</h3>
+      <p>Input your age, income, goals. Get a month-by-month roadmap to financial independence.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-2" onclick="location.href='#tax'">
+      <div class="icon glow">📋</div>
+      <h3>Tax Wizard</h3>
+      <p>AI finds every deduction you're missing and models the old vs. new regime with real numbers.</p>
+      <div class="insight-badge badge-red">Avg ₹1.7L deductions missed</div>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-3" onclick="location.href='#health'">
+      <div class="icon glow">💚</div>
+      <h3>Money Health Score</h3>
+      <p>A comprehensive wellness score across 6 critical financial dimensions.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-4" onclick="location.href='#couple'">
+      <div class="icon glow">💑</div>
+      <h3>Couple's Planner</h3>
+      <p>Optimize HRA, NPS, SIP splits for maximum tax efficiency entirely across both incomes.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+    <div class="card bento-item animate-in delay-5" onclick="location.href='#life'">
+      <div class="icon glow">🎯</div>
+      <h3>Life Event Advisor</h3>
+      <p>Custom financial advice for specific events like receiving a bonus, inheritance, or having a new baby.</p>
+      <button class="btn-text">Try Now &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Money Health Score -->
+<section id="health" class="section bg-card">
+  <div class="split-layout">
+    <div class="left-col animate-in">
+      <div class="section-label">Money Health Score</div>
+      <h2 class="section-title">Financial Fitness in 5 Minutes</h2>
+      
+      <div class="quiz-container">
+        <!-- Quiz Steps -->
+        <div class="quiz-step active" id="quiz-step-1">
+          <label>1. Monthly Income (₹)</label>
+          <input type="range" id="q-income" min="20000" max="500000" step="5000" value="100000" oninput="updateRangeLabel('q-income', 'income-val', true); simulateHealthUpdate();">
+          <div id="income-val" class="range-val">₹1,00,000</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-2">
+          <label>2. Monthly Expenses (₹)</label>
+          <input type="range" id="q-expenses" min="10000" max="400000" step="5000" value="60000" oninput="updateRangeLabel('q-expenses', 'expenses-val', true); simulateHealthUpdate();">
+          <div id="expenses-val" class="range-val">₹60,000</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-3">
+          <label>3. Emergency Fund (Months of expenses)</label>
+          <input type="range" id="q-emergency" min="0" max="12" step="1" value="3" oninput="updateRangeLabel('q-emergency', 'emergency-val', false); simulateHealthUpdate();">
+          <div id="emergency-val" class="range-val">3 months</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-4">
+          <label>4. Term Insurance Coverage</label>
+          <select id="q-term" onchange="simulateHealthUpdate();">
+            <option value="0">None</option>
+            <option value="5">5x Income</option>
+            <option value="10" selected>10x Income</option>
+            <option value="20">20x Income</option>
+          </select>
+        </div>
+        <div class="quiz-step active" id="quiz-step-5">
+          <label>5. Equity Allocation (%)</label>
+          <input type="range" id="q-equity" min="0" max="100" step="5" value="60" oninput="updateRangeLabel('q-equity', 'equity-val', false, '%'); simulateHealthUpdate();">
+          <div id="equity-val" class="range-val">60%</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-6">
+          <label>6. EMI as % of Income</label>
+          <input type="range" id="q-emi" min="0" max="80" step="5" value="20" oninput="updateRangeLabel('q-emi', 'emi-val', false, '%'); simulateHealthUpdate();">
+          <div id="emi-val" class="range-val">20%</div>
+        </div>
+        <div class="quiz-step active" id="quiz-step-7">
+          <label>7. Years to Retirement</label>
+          <input type="range" id="q-retire" min="5" max="40" step="1" value="20" oninput="updateRangeLabel('q-retire', 'retire-val', false, ' yrs'); simulateHealthUpdate();">
+          <div id="retire-val" class="range-val">20 yrs</div>
+        </div>
+        <button class="btn-primary" onclick="generateHealthActionPlan()">Generate Action Plan &rarr;</button>
+      </div>
+    </div>
+    
+    <div class="right-col animate-in delay-2">
+      <div class="score-dashboard glass-card">
+        <div class="score-circle">
+          <svg viewBox="0 0 240 240">
+            <circle class="score-bg" cx="120" cy="120" r="100"/>
+            <circle class="score-fill" id="health-ring" cx="120" cy="120" r="100" stroke-dashoffset="188"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="health-score-txt">70<span>/100</span></div>
+            <div class="score-label" id="health-status-txt">Good Health</div>
+          </div>
+        </div>
+        
+        <div class="score-breakdown mt-4">
+           <!-- Dimension Bars -->
+           <div class="dim-row">
+             <span class="dim-name">Emergency Fund</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-emergency" style="width:50%"></div></div>
+             <span class="dim-val" id="val-emergency">10/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Insurance Coverage</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-insurance" style="width:75%"></div></div>
+             <span class="dim-val" id="val-insurance">11/15</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Investment Diversity</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-diversity" style="width:90%"></div></div>
+             <span class="dim-val" id="val-diversity">18/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Debt Health</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-debt" style="width:100%"></div></div>
+             <span class="dim-val" id="val-debt">20/20</span>
+           </div>
+           <div class="dim-row">
+             <span class="dim-name">Retirement Readiness</span>
+             <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-retirement" style="width:70%"></div></div>
+             <span class="dim-val" id="val-retirement">11/15</span>
+           </div>
+        </div>
+        
+        <div id="health-ai-insight" class="ai-insight-box mt-4 hidden">
+          <!-- Populated by Claude -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRE Planner -->
+<section id="fire" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">FIRE Path Planner</div>
+    <h2 class="section-title">Your Roadmap to Freedom</h2>
+  </div>
+  <div class="split-layout">
+    <div class="left-col form-card card animate-in delay-1">
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Current Age</label>
+          <input type="number" id="fire-age" value="30">
+        </div>
+        <div class="input-group">
+          <label>Target Retirement Age</label>
+          <input type="number" id="fire-target-age" value="50">
+        </div>
+        <div class="input-group">
+          <label>Monthly Income (₹)</label>
+          <input type="number" id="fire-income" value="150000">
+        </div>
+        <div class="input-group">
+          <label>Monthly Expenses (₹)</label>
+          <input type="number" id="fire-expenses" value="75000">
+        </div>
+        <div class="input-group">
+          <label>Current Corpus (₹)</label>
+          <input type="number" id="fire-corpus" value="1500000">
+        </div>
+        <div class="input-group">
+          <label>Expected Equity Return (%)</label>
+          <input type="number" id="fire-return" value="12">
+        </div>
+        <div class="input-group">
+          <label>Inflation (%)</label>
+          <input type="number" id="fire-inflation" value="6">
+        </div>
+      </div>
+      <button class="btn-primary magnetic-btn mt-4 w-100" onclick="triggerFIRE()">Calculate My FIRE Plan &rarr;</button>
+    </div>
+    <div class="right-col animate-in delay-2">
+      <div class="dashboard-metrics">
+        <div class="metric-card">
+          <div class="label">FIRE Target Corpus</div>
+          <div class="value counter" data-target="24000000" data-prefix="₹">₹2.4 Cr</div>
+        </div>
+        <div class="metric-card highlight-metric">
+          <div class="label">Monthly SIP Required</div>
+          <div class="value counter" id="fire-sip-res" data-target="38500" data-prefix="₹">₹38,500</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Achievability</div>
+          <div class="value green" id="fire-status">On Track ✓</div>
+        </div>
+      </div>
+      <div class="chart-container mt-4 glass-card p-4">
+        <canvas id="fireChart"></canvas>
+      </div>
+      <div class="action-buttons mt-4 flex-gap">
+        <button class="btn-primary" onclick="scheduleFIRECalendar()">Schedule SIP Reminder 📅</button>
+        <button class="btn-outline" onclick="getFireChatAdvice()">Ask AI For Optimization 🤖</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tax Wizard -->
+<section id="tax" class="section bg-card">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Tax Wizard</div>
+    <h2 class="section-title">Stop Overpaying Tax.</h2>
+  </div>
+  
+  <div class="tabs-container animate-in delay-1">
+    <div class="tab-headers">
+      <div class="tab-btn active" onclick="switchTaxTab(1)">Input & Extract</div>
+      <div class="tab-btn" onclick="switchTaxTab(2)">Old vs New Analysis</div>
+      <div class="tab-btn" onclick="switchTaxTab(3)">Action Plan</div>
+    </div>
+    
+    <div class="tab-content active" id="tax-tab-1">
+      <div class="split-layout">
+        <div>
+           <h3>Import using AI</h3>
+           <p>Let ArthMitra securely scan your Gmail for Form 16, rent receipts, and 80C investment proofs to auto-fill your profile.</p>
+           <button class="btn-primary mt-2" onclick="simulateTaxGmailImport()">Scan Gmail for Tax Proofs 📧</button>
+        </div>
+        <div>
+          <h3>Manual Entry</h3>
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Gross Salary</label><input type="number" id="tax-salary" value="1800000">
+            </div>
+            <div class="input-group">
+              <label>80C (PPF/ELSS)</label><input type="number" id="tax-80c" value="150000">
+            </div>
+            <div class="input-group">
+               <label>NPS (80CCD)</label><input type="number" id="tax-nps" value="0">
+            </div>
+            <div class="input-group">
+               <label>Health Ins. (80D)</label><input type="number" id="tax-80d" value="25000">
+            </div>
+          </div>
+          <button class="btn-outline mt-4" onclick="switchTaxTab(2); calculateTaxRegimes();">Compare Regimes →</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="tax-tab-2">
+      <div class="split-layout">
+        <div class="regime-card old-regime glass-card winner-card">
+          <div class="badge-winner">✓ BETTER</div>
+          <h3>Old Regime</h3>
+          <div class="tax-rows">
+            <div class="row"><span>Gross Income</span><span>₹18,00,000</span></div>
+            <div class="row text-green"><span>Total Deductions</span><span>- ₹2,25,000</span></div>
+            <div class="row"><span>Taxable</span><span>₹15,75,000</span></div>
+            <div class="row tax-final text-red"><span>Tax Payable</span><span id="tax-old-val">₹2,88,600</span></div>
+          </div>
+        </div>
+        <div class="regime-card new-regime glass-card">
+          <h3>New Regime (2024-25)</h3>
+          <div class="tax-rows">
+            <div class="row"><span>Gross Income</span><span>₹18,00,000</span></div>
+            <div class="row"><span>Std Deduction</span><span>- ₹75,000</span></div>
+            <div class="row"><span>Taxable</span><span>₹17,25,000</span></div>
+            <div class="row tax-final text-red"><span>Tax Payable</span><span id="tax-new-val">₹2,96,400</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="winner-banner mt-4 glass-card text-center">
+        <h2 class="text-green">Old Regime Saves You <span id="tax-diff">₹7,800</span>!</h2>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="tax-tab-3">
+      <div class="action-list">
+        <div class="action-item warning-bg p-4 border-radius">
+          <h4 class="text-red">⚠️ Recommendation 1: Max out NPS (80CCD1B)</h4>
+          <p>You have contributed ₹0 to NPS. Contributing ₹50,000 can save you an additional <strong>₹15,600</strong> in taxes at your 30% slab rate.</p>
+        </div>
+        <div class="action-item p-4 border-radius mt-2" style="background:var(--bg-mid);">
+          <h4 class="text-gold">Recommendation 2: HRA Optimization</h4>
+          <p>If you live with your parents in an owned home, you can pay them rent to claim HRA exemptions legally and save up to ₹40,000.</p>
+        </div>
+      </div>
+      <button class="btn-primary mt-4" onclick="scheduleTaxCalendar()">Schedule Tax Planning Reminder 📅</button>
+    </div>
+  </div>
+</section>
+
+<!-- MF X-Ray -->
+<section id="mfxray" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">MF Portfolio X-Ray</div>
+    <h2 class="section-title">Your Mutual Funds. Decoded.</h2>
+  </div>
+  
+  <div class="xray-container glass-card p-4 animate-in delay-1">
+    <!-- State 1: Upload -->
+    <div id="xray-state-1">
+      <div class="upload-zone text-center p-5 cursor-pointer">
+        <div class="icon big">📄</div>
+        <h3>Upload CAMS / KFintech Statement</h3>
+        <p class="text-muted">Drag & drop your PDF statement. Encrypted locally.</p>
+        <button class="btn-outline mt-3" onclick="triggerXrayProcessing()">Upload manually &rarr;</button>
+        <br><br>
+        <span class="text-muted">OR</span><br><br>
+        <button class="btn-primary mcp-btn" onclick="scanGmailForInvestments()">Scan My Gmail for Investments 📧</button>
+      </div>
+    </div>
+    
+    <!-- State 2: Processing -->
+    <div id="xray-state-2" class="hidden text-center p-5">
+      <div class="loader-ring mx-auto mb-4"></div>
+      <h3 id="xray-progress-text">Analyzing Portfolio...</h3>
+      <div class="progress-bar-container mt-3">
+        <div class="progress-bar-fill" id="xray-progress-fill"></div>
+      </div>
+    </div>
+    
+    <!-- State 3: Result Dashboard -->
+    <div id="xray-state-3" class="hidden">
+      <div class="metrics-grid mb-4">
+         <div class="metric-card">
+           <div class="label">Total Value</div>
+           <div class="value">₹11.4L</div>
+         </div>
+         <div class="metric-card">
+           <div class="label">True XIRR</div>
+           <div class="value text-green">23.6%</div>
+         </div>
+         <div class="metric-card">
+           <div class="label">Expense Drag</div>
+           <div class="value text-red">0.98%</div>
+         </div>
+      </div>
+      
+      <div class="split-layout">
+        <div class="overlap-matrix-container">
+          <h4>Fund Overlap Heatmap</h4>
+          <table class="overlap-table mt-3 w-100 table-responsive text-sm">
+            <tr><th></th><th>Mirae</th><th>PPFAS</th><th>HDFC</th></tr>
+            <tr><td>Mirae</td><td>-</td><td class="bg-red">67%</td><td class="bg-gold">34%</td></tr>
+            <tr><td>PPFAS</td><td class="bg-red">67%</td><td>-</td><td class="bg-green">18%</td></tr>
+            <tr><td>HDFC</td><td class="bg-gold">34%</td><td class="bg-green">18%</td><td>-</td></tr>
+          </table>
+          <p class="text-red mt-2 text-xs">⚠️ Mirae & PPFAS have 67% stock overlap (concentration risk).</p>
+        </div>
+        
+        <div class="ai-rebalance glass-card p-3">
+          <h4 class="text-gold">🤖 AI Rebalancing Plan</h4>
+          <p class="mt-2 text-sm text-muted" id="claude-xray-output">
+             Claude suggests: Switch 50% Mirae Large Cap to UTI Nifty 50 Index. 
+             Rationale: Lower expense ratio by 0.70%, identical benchmark matching. Save ~₹8,400/yr.
+          </p>
+          <button class="btn-primary mt-3 w-100" onclick="scheduleXrayCalendar()">Schedule Quarterly Review 📅</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Mentor Chat (The Centerpiece) -->
+<section id="ai-section" class="section bg-card">
+  <div class="ai-chat-wrapper animate-in">
+    <div class="chat-header">
+      <div class="avatar glow">🤖</div>
+      <div class="header-text">
+        <h3>ArthMitra Live Assitant</h3>
+        <p>Powered by Claude Sonnet  ·  Expert in Indian Tax & Finance</p>
+      </div>
+    </div>
+    
+    <div class="chat-history" id="chat-history">
+      <div class="message bot">
+        Namaste! 🙏 I'm ArthMitra. I can help you with FIRE planning, mutual fund analysis, Sip math, taxes, and more. What's on your mind today?
+      </div>
+    </div>
+    
+    <div class="quick-prompts" id="quick-prompts">
+      <button onclick="sendPredefined('Calculate my FIRE number. I am 30, earning ₹15L/year, expenses ₹8L/year.')">🔥 My FIRE Number</button>
+      <button onclick="sendPredefined('Should I choose old or new tax regime for ₹18L income?')">📋 Old vs New Tax Regime</button>
+      <button onclick="sendPredefined('I have a ₹50,000 bonus. Where to invest?')">💰 Invest My Bonus</button>
+      <button onclick="sendPredefined('What SIP amount to save ₹1 Cr in 15 years?')">📈 SIP Calculator</button>
+    </div>
+    
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask anything about mutual funds, SIPs, taxes...">
+      <button id="chat-send" onclick="sendChatMessage()">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="section">
+  <div class="section-header text-center animate-in">
+    <div class="section-label">Real People. Real Results.</div>
+    <h2 class="section-title">Indians Who Found Direction</h2>
+  </div>
+  <div class="card-grid-3">
+    <div class="testimonial-card glass-card animate-in delay-1">
+      <div class="quote-mark">“</div>
+      <p>Found ₹1.7L in missed deductions my CA had missed for 3 years. The tax wizard is unreal.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Rahul" class="avatar-sm">
+        <div class="author-details">
+          <h4>Rahul Sharma</h4>
+          <span class="text-xs text-muted">Software Engineer, Pune</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card animate-in delay-2">
+      <div class="quote-mark">“</div>
+      <p>MF X-Ray showed 71% fund overlap. Restructured portfolio, saving ₹12,000/yr in hidden fees.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&h=100&fit=crop&crop=face" alt="Priya" class="avatar-sm">
+        <div class="author-details">
+          <h4>Priya Nair</h4>
+          <span class="text-xs text-muted">Marketing Manager, BLR</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card animate-in delay-3">
+      <div class="quote-mark">“</div>
+      <p>FIRE planner showed me I can retire at 47. Increased SIP by ₹8K/month that same day.</p>
+      <div class="author-info">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt="Vikram" class="avatar-sm">
+        <div class="author-details">
+           <h4>Vikram Joshi</h4>
+           <span class="text-xs text-muted">Business Owner, AMD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Impact -->
+<section class="section bg-deepest stats-section">
+  <div class="card-grid-4 text-center">
+    <div class="stat-box animate-in delay-1">
+      <h2 class="text-gold counter" data-target="230000" data-prefix="₹">₹2.3L</h2>
+      <p>Avg Saved/Year</p>
+    </div>
+    <div class="stat-box animate-in delay-2">
+      <h2 class="text-gold">4.8/5</h2>
+      <p>User Rating</p>
+    </div>
+    <div class="stat-box animate-in delay-3">
+      <h2 class="text-gold counter" data-target="14" data-suffix=" Cr+">14 Cr+</h2>
+      <p>Indians Impacted</p>
+    </div>
+    <div class="stat-box animate-in delay-4">
+      <h2 class="text-gold">₹0</h2>
+      <p>Cost Forever</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Arth<span class="golden-star">✦</span>Mitra</div>
+      <p class="text-sm mt-3 text-muted">India's first AI-powered personal finance mentor. Making financial advice accessible to every Indian.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Tools</h4>
+      <a href="#mfxray">MF X-Ray</a>
+      <a href="#fire">FIRE Planner</a>
+      <a href="#health">Health Score</a>
+    </div>
+    <div class="footer-links">
+      <h4>Learn</h4>
+      <a href="#">SIP Calculator</a>
+      <a href="#">Tax Planning 101</a>
+    </div>
+  </div>
+  <div class="footer-bottom mt-5 bt border-dark pt-3 text-xs text-muted d-flex justify-between">
+    <p>© 2026 ArthMitra · ET AI Hackathon · For Educational Purposes · Not SEBI Registered</p>
+    <div class="badges"><span class="badge text-black bg-gold">ET</span> <span class="badge text-black bg-gold">Claude</span> <span class="badge text-black bg-gold">Anthropic</span></div>
+  </div>
+</footer>
+
+<!-- Floating Action Button -->
+<button class="fab" onclick="document.getElementById('chat-input').focus(); window.scrollTo(0, document.getElementById('ai-section').offsetTop)">💬</button>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<script>
+// API Key Management Removed
+
+// Toast System
+function showToast(message, isError = false) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = (isError ? '❌ ' : '✓ ') + message;
+  if(isError) toast.style.borderColor = 'var(--red)';
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+// Format Indian Currency
+function formatIndian(num) {
+  if (num >= 10000000) return `₹${(num/10000000).toFixed(2)} Cr`;
+  if (num >= 100000) return `₹${(num/100000).toFixed(2)} L`;
+  if (num >= 1000) return `₹${(num/1000).toFixed(0)}K`;
+  return `₹${num.toLocaleString('en-IN')}`;
+}
+
+// Scroll Reveals
+const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      if (entry.target.classList.contains('counter') && !entry.target.dataset.counted) {
+        startCounter(entry.target);
+        entry.target.dataset.counted = "true";
+      }
+    }
+  });
+}, observerOptions);
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.animate-in, .counter').forEach(el => observer.observe(el));
+  initParticles();
+});
+
+// Number Counters
+function startCounter(el) {
+  const target = parseFloat(el.getAttribute('data-target') || 0);
+  const prefix = el.getAttribute('data-prefix') || '';
+  const suffix = el.getAttribute('data-suffix') || '';
+  const duration = 2000;
+  const startTime = performance.now();
+  
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4); // easeOutQuart
+    const current = Math.floor(eased * target);
+    
+    if(target >= 1000000) {
+      el.textContent = prefix + (current/10000000).toFixed(2) + ' Cr' + suffix;
+    } else {
+      el.textContent = prefix + current.toLocaleString('en-IN') + suffix;
+    }
+    
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = prefix + (target >= 10000000 ? (target/10000000).toFixed(1)+' Cr' : target.toLocaleString('en-IN')) + suffix;
+  }
+  requestAnimationFrame(update);
+}
+
+// Magnetic Buttons
+document.querySelectorAll('.magnetic-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0px, 0px)';
+  });
+});
+
+// Navbar Scroll Morph
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.classList.add('nav-scrolled');
+    nav.classList.remove('nav-transparent');
+  } else {
+    nav.classList.remove('nav-scrolled');
+    nav.classList.add('nav-transparent');
+  }
+});
+
+// Particle Canvas
+function initParticles() {
+  const canvas = document.getElementById('particle-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let particles = [];
+  
+  function resize() {
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5 - 0.2; // slight upward drift
+      this.size = Math.random() * 2 + 0.5;
+      this.alpha = Math.random() * 0.5 + 0.1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.y < 0) this.y = height;
+      if (this.y > height) this.y = 0;
+      if (this.x < 0) this.x = width;
+      if (this.x > width) this.x = 0;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(212, 168, 83, ${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+  let mouseX = width/2, mouseY = height/2;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+  });
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      // Parallax effect toward mouse
+      const dx = mouseX - p.x; const dy = mouseY - p.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 200) {
+        p.x += dx * 0.0001; p.y += dy * 0.0001;
+      }
+      p.update(); p.draw();
+    });
+    
+    // Connect particles
+    for(let i=0; i<particles.length; i++) {
+      for(let j=i+1; j<particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = dx*dx + dy*dy;
+        if(dist < 10000) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(212, 168, 83, ${0.1 * (1 - dist/10000)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(render);
+  }
+  render();
+}
+
+// Live Tickers Fake Data Update
+setInterval(() => {
+  const n = document.getElementById('ticker-nifty');
+  if(n) n.innerText = (23456 + (Math.random()*20-10)).toFixed(2);
+  const s = document.getElementById('ticker-sensex');
+  if(s) s.innerText = (77234 + (Math.random()*50-25)).toFixed(2);
+}, 3000);
+
+// Claude API Wrappers
+const SYSTEM_PROMPT = `You are ArthMitra, India's most knowledgeable AI financial mentor. 
+You specialize in Indian personal finance: NSE/BSE stocks, mutual funds, 
+SEBI regulations, Indian tax law (Income Tax Act), SIP planning, FIRE methodology adapted for India, 
+Indian insurance products, PPF, NPS, EPF, gold bonds, RBI policies.
+Always: Give specific numbers. Use Indian currency (₹). Reference Indian products. Cite IT Act sections when applicable.
+Format responses with clear sections. Use tables when comparing options. Never give generic advice.
+Tone: Smart friend who happens to be a CA + CFP + MBA in Finance. Warm, direct, actionable.`;
+
+async function callArthMitra(userMessage, conversationHistory = []) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      let msg = userMessage.toLowerCase();
+      if(msg.includes('score') || msg.includes('prioritize')) {
+        return resolve("Based on your score, I recommend immediately building an emergency fund of at least 6 months expenses. Also, consider increasing your equity allocation to 60% since you have 20 years to retirement.");
+      }
+      if(msg.includes('fire') || msg.includes('sip') || msg.includes('target')) {
+        return resolve("To reach your FIRE target, sticking to the ₹38,500 monthly SIP in a diversified equity portfolio is critical. Consider stepping it up by 10% annually.");
+      }
+      if(msg.includes('rebalance') || msg.includes('mirae')) {
+        return resolve("Switching 50% of Mirae Large Cap to UTI Nifty 50 Index will reduce your expense ratio and eliminate the 67% overlap with PPFAS. This can save you ~₹8,400/yr.");
+      }
+      if(msg.includes('tax regime')) {
+        return resolve("For an income of ₹18L with significant 80C and HRA deductions, the **Old Tax Regime** usually saves you more money. However, if you do not claim rent or home loan interest, the New Regime might be better.");
+      }
+      if(msg.includes('bonus')) {
+        return resolve("A ₹50,000 bonus is a great opportunity! I suggest putting ₹15,000 towards your emergency fund, and investing the remaining ₹35,000 as a lump sum in a Flexi Cap mutual fund to align with your FIRE goals.");
+      }
+      resolve("That's a great question! As your AI Money Mentor, I recommend analyzing your risk profile first. Would you like me to run a detailed portfolio review?");
+    }, 1500);
+  });
+}
+
+async function callWithMCP(userMessage, mcpServers) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({ content: "Simulation success" });
+    }, 1500);
+  });
+}
+
+// FIRE Calculator & Chart
+let fireChartInstance = null;
+function triggerFIRE() {
+  const age = parseInt(document.getElementById('fire-age').value);
+  const targetAge = parseInt(document.getElementById('fire-target-age').value);
+  const inc = parseInt(document.getElementById('fire-income').value);
+  const exp = parseInt(document.getElementById('fire-expenses').value);
+  const corpus = parseInt(document.getElementById('fire-corpus').value);
+  const ret = parseFloat(document.getElementById('fire-return').value);
+  const inf = parseFloat(document.getElementById('fire-inflation').value);
+
+  const res = calculateFIRE({ currentAge: age, retirementAge: targetAge, monthlyIncome: inc, monthlyExpenses: exp, currentCorpus: corpus, expectedReturn: ret, inflation: inf });
+  
+  document.querySelector('[data-target="24000000"]').innerText = formatIndian(res.fireNumber);
+  document.getElementById('fire-sip-res').innerText = formatIndian(res.sipNeeded) + '/mo';
+  
+  const statusEl = document.getElementById('fire-status');
+  if(res.isAchievable) {
+    statusEl.innerText = 'On Track ✓'; statusEl.className = 'value text-green';
+  } else {
+    statusEl.innerText = 'Increase Savings/Return ⚠'; statusEl.className = 'value text-red';
+  }
+  
+  renderFireChart(res.monthlyTimeline, res.fireNumber, age, targetAge);
+  showToast("FIRE calculation updated!");
+}
+
+function calculateFIRE(inputs) {
+  const { currentAge, retirementAge, monthlyIncome, monthlyExpenses, currentCorpus, expectedReturn, inflation } = inputs;
+  const years = retirementAge - currentAge;
+  const annualExpenses = monthlyExpenses * 12;
+  const inflationAdjustedExpenses = annualExpenses * Math.pow(1 + inflation/100, years);
+  const fireNumber = inflationAdjustedExpenses * 25; 
+  
+  const monthlyReturn = expectedReturn / 100 / 12;
+  const months = years * 12;
+  
+  const fvCurrentCorpus = currentCorpus * Math.pow(1 + monthlyReturn, months);
+  const remaining = fireNumber - fvCurrentCorpus;
+  const sipNeeded = remaining > 0 ? (remaining * monthlyReturn / (Math.pow(1 + monthlyReturn, months) - 1)) : 0;
+  
+  const monthlySavings = monthlyIncome - monthlyExpenses;
+  
+  return {
+    fireNumber: fireNumber,
+    sipNeeded: sipNeeded,
+    isAchievable: sipNeeded <= monthlySavings,
+    monthlyTimeline: generateTimeline(currentCorpus, sipNeeded, monthlyReturn, months)
+  };
+}
+
+function generateTimeline(startCorpus, monthlyInvestment, monthlyReturn, months) {
+  const timeline = [];
+  let corpus = startCorpus;
+  for (let m = 0; m <= months; m += 12) {
+    timeline.push(corpus);
+    for (let i = 0; i < 12; i++) corpus = corpus * (1 + monthlyReturn) + monthlyInvestment;
+  }
+  return timeline;
+}
+
+function renderFireChart(data, target, startAge, endAge) {
+  const ctx = document.getElementById('fireChart');
+  if(!ctx) return;
+  if(fireChartInstance) fireChartInstance.destroy();
+  
+  const labels = data.map((_, i) => `Age ${startAge + i}`);
+  const targetLine = data.map(() => target);
+  
+  fireChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: 'Projected Corpus', data: data, borderColor: '#D4A853', backgroundColor: 'rgba(212, 168, 83, 0.2)', fill: true, tension: 0.4 },
+        { label: 'FIRE Target', data: targetLine, borderColor: '#F5EDD8', borderDash: [5, 5], fill: false, pointRadius: 0 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        y: { ticks: { callback: function(val) { return '₹' + (val/10000000).toFixed(1) + 'Cr'; } } }
+      },
+      plugins: { legend: { labels: { color: '#F5EDD8' } } }
+    }
+  });
+}
+
+// Ensure chart draws initially
+document.addEventListener('DOMContentLoaded', () => { setTimeout(triggerFIRE, 500); });
+
+// Health Score Quiz Logic
+function updateRangeLabel(id, labelId, isMoney, suffix='') {
+  const val = document.getElementById(id).value;
+  document.getElementById(labelId).innerText = (isMoney ? formatIndian(parseInt(val)) : val) + suffix;
+}
+
+function simulateHealthUpdate() {
+  const income = parseInt(document.getElementById('q-income').value);
+  const exp = parseInt(document.getElementById('q-expenses').value);
+  const emg = parseInt(document.getElementById('q-emergency').value);
+  const term = parseInt(document.getElementById('q-term').value);
+  const eq = parseInt(document.getElementById('q-equity').value);
+  const emi = parseInt(document.getElementById('q-emi').value);
+  const ret = parseInt(document.getElementById('q-retire').value);
+  
+  let scoreEmg = Math.min(20, (emg/6)*20);
+  let scoreIns = term >= 10 ? 15 : (term/10)*15;
+  let scoreDiv = (eq >= 40 && eq <= 80) ? 20 : 10;
+  let scoreDebt = emi < 30 ? 20 : (emi < 50 ? 10 : 0);
+  let scoreRet = Math.min(15, ((40-ret)/40)*15 + 5); 
+  let total = Math.round(scoreEmg + scoreIns + scoreDiv + scoreDebt + scoreRet + 10); // +10 base tax eff
+  
+  document.getElementById('health-score-txt').innerHTML = `${total}<span>/100</span>`;
+  document.getElementById('bar-emergency').style.width = `${(scoreEmg/20)*100}%`;
+  document.getElementById('val-emergency').innerText = `${Math.round(scoreEmg)}/20`;
+
+  document.getElementById('bar-insurance').style.width = `${(scoreIns/15)*100}%`;
+  document.getElementById('val-insurance').innerText = `${Math.round(scoreIns)}/15`;
+
+  document.getElementById('bar-diversity').style.width = `${(scoreDiv/20)*100}%`;
+  document.getElementById('val-diversity').innerText = `${Math.round(scoreDiv)}/20`;
+
+  document.getElementById('bar-debt').style.width = `${(scoreDebt/20)*100}%`;
+  document.getElementById('val-debt').innerText = `${Math.round(scoreDebt)}/20`;
+
+  document.getElementById('bar-retirement').style.width = `${(scoreRet/15)*100}%`;
+  document.getElementById('val-retirement').innerText = `${Math.round(scoreRet)}/15`;
+  
+  const ring = document.getElementById('health-ring');
+  const maxDash = 628;
+  const offset = maxDash - (maxDash * (total/100));
+  ring.style.strokeDashoffset = offset;
+  
+  const statusEl = document.getElementById('health-status-txt');
+  if(total > 80) { statusEl.innerText = "Excellent"; statusEl.className = "score-label text-green"; ring.style.stroke = "var(--green)"; }
+  else if(total > 50) { statusEl.innerText = "Fair Health"; statusEl.className = "score-label text-gold"; ring.style.stroke = "var(--gold)"; }
+  else { statusEl.innerText = "Needs Action"; statusEl.className = "score-label text-red"; ring.style.stroke = "var(--red)"; }
+}
+
+async function generateHealthActionPlan() {
+  const box = document.getElementById('health-ai-insight');
+  box.classList.remove('hidden');
+  box.innerText = "🤖 Analyzing your financial profile...";
+  
+  const score = document.getElementById('health-score-txt').innerText;
+  const reply = await callArthMitra(`My financial health score is ${score}. My details: Income ₹${document.getElementById('q-income').value}, Expenses ₹${document.getElementById('q-expenses').value}, EMI ${document.getElementById('q-emi').value}%. Give me 2 bullet points on what I should prioritize immediately. Keep it extremely brief.`);
+  
+  if(reply) box.innerHTML = `<strong>🤖 ArthMitra Insight:</strong><br>${reply.replace(/\\n/g, '<br>')}`;
+  else box.innerText = "Please add API key to get personalized AI insights.";
+}
+
+// Tax Wizard Tabs & Logic
+function switchTaxTab(idx) {
+  document.querySelectorAll('#tax .tab-content, #tax .tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(`tax-tab-${idx}`).classList.add('active');
+  document.querySelector(`#tax .tab-headers .tab-btn:nth-child(${idx})`).classList.add('active');
+}
+
+function calculateTaxRegimes() {
+  const income = parseInt(document.getElementById('tax-salary').value || 0);
+  const sec80c = Math.min(150000, parseInt(document.getElementById('tax-80c').value || 0));
+  const nps = Math.min(50000, parseInt(document.getElementById('tax-nps').value || 0));
+  const sec80d = Math.min(100000, parseInt(document.getElementById('tax-80d').value || 0));
+  
+  const totalDeductions = sec80c + nps + sec80d;
+  
+  // New Regime math (2024-25 approximated)
+  const taxableNew = Math.max(0, income - 75000);
+  let taxNew = 0;
+  if(taxableNew > 700000) { // Rebate up to 7L
+      if(taxableNew > 1500000) taxNew = (300000*0.05) + (300000*0.1) + (300000*0.15) + (300000*0.2) + ((taxableNew-1500000)*0.3);
+      else taxNew = taxableNew * 0.15; // Simplified for hackathon
+  }
+  taxNew = Math.round(taxNew * 1.04); // Cess
+  
+  // Old Regime math
+  const taxableOld = Math.max(0, income - 50000 - totalDeductions);
+  let taxOld = 0;
+  if(taxableOld > 500000) {
+     if(taxableOld > 1000000) taxOld = 12500 + 100000 + ((taxableOld-1000000)*0.3);
+     else taxOld = 12500 + ((taxableOld-500000)*0.2);
+  }
+  taxOld = Math.round(taxOld * 1.04);
+  
+  document.getElementById('tax-old-val').innerText = formatIndian(taxOld);
+  document.getElementById('tax-new-val').innerText = formatIndian(taxNew);
+  
+  const oldCard = document.querySelector('.old-regime');
+  const newCard = document.querySelector('.new-regime');
+  const diffTxt = document.getElementById('tax-diff');
+  
+  if(taxOld < taxNew) {
+    oldCard.classList.add('winner-card'); newCard.classList.remove('winner-card');
+    document.querySelector('.winner-banner').innerHTML = `<h2 class="text-green">Old Regime Saves You <span>${formatIndian(taxNew - taxOld)}</span>!</h2>`;
+  } else {
+    newCard.classList.add('winner-card'); oldCard.classList.remove('winner-card');
+    document.querySelector('.winner-banner').innerHTML = `<h2 class="text-green">New Regime Saves You <span>${formatIndian(taxOld - taxNew)}</span>!</h2>`;
+  }
+}
+
+// MF X-Ray simulation
+function triggerXrayProcessing() {
+  document.getElementById('xray-state-1').classList.add('hidden');
+  document.getElementById('xray-state-2').classList.remove('hidden');
+  
+  const bar = document.getElementById('xray-progress-fill');
+  const txt = document.getElementById('xray-progress-text');
+  
+  setTimeout(() => { bar.style.width = '30%'; txt.innerText = "✓ Parsing CAMS Statement..."; }, 1000);
+  setTimeout(() => { bar.style.width = '60%'; txt.innerText = "✓ Identifying Mutual Funds..."; }, 2000);
+  setTimeout(() => { bar.style.width = '90%'; txt.innerText = "⟳ Running Overlap Analysis..."; }, 3000);
+  
+  setTimeout(() => {
+    document.getElementById('xray-state-2').classList.add('hidden');
+    document.getElementById('xray-state-3').classList.remove('hidden');
+    getXrayAIInsight();
+  }, 4000);
+}
+
+async function getXrayAIInsight() {
+  const box = document.getElementById('claude-xray-output');
+  box.innerText = "Generating AI Rebalancing plan...";
+  const reply = await callArthMitra("I have a mutual fund portfolio with Mirae Large Cap (67% overlap with PPFAS) and HDFC Mid Cap. Suggest a quick rebalancing move to reduce expense ratio and concentration risk. 2 sentences max.");
+  if(reply) box.innerText = "Claude suggests: " + reply;
+}
+
+// Chat System
+let chatContext = [];
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  
+  appendMessage('user', msg);
+  input.value = '';
+  document.getElementById('quick-prompts').classList.add('hidden');
+  
+  const typingIndicator = appendMessage('bot', '<div class="typing-indicator"><span></span><span></span><span></span></div>');
+  
+  const reply = await callArthMitra(msg, chatContext);
+  chatContext.push({ role: "user", content: msg });
+  if(reply) {
+    chatContext.push({ role: "assistant", content: reply });
+    const formatted = reply.replace(/\\n/g, '<br>').replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
+    typingIndicator.innerHTML = formatted;
+  } else {
+    typingIndicator.innerHTML = "I am having trouble connecting to the Claude API right now. Please check your API key.";
+  }
+  
+  const history = document.getElementById('chat-history');
+  history.scrollTop = history.scrollHeight;
+}
+
+function sendPredefined(text) {
+  document.getElementById('chat-input').value = text;
+  sendChatMessage();
+}
+
+function appendMessage(role, htmlContent) {
+  const history = document.getElementById('chat-history');
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  div.innerHTML = htmlContent;
+  history.appendChild(div);
+  history.scrollTop = history.scrollHeight;
+  return div;
+}
+
+document.getElementById('chat-input').addEventListener('keypress', function (e) {
+  if (e.key === 'Enter') sendChatMessage();
+});
+
+// MCP Mock Integrations using Claude
+async function triggerGmailScanGlobal() {
+  showToast("Initiating Gmail MCP Scanner...");
+  const reply = await callWithMCP("Scan my recent emails for mutual fund statements and output the summary.", [
+    { type: "url", url: "https://gmail.mcp.claude.com/mcp", name: "gmail" }
+  ]);
+  showToast(reply ? "Gmail Scan returned data (see console/chat)" : "Scan Completed (Mock)");
+}
+
+async function scheduleFIRECalendar() {
+  showToast("Adding 4 SIP reminders to Google Calendar...");
+  await callWithMCP("Schedule recurring SIP reminders on the 1st of every month.", [
+    { type: "url", url: "https://gcal.mcp.claude.com/mcp", name: "gcal" }
+  ]);
+  setTimeout(() => showToast("✓ Reminders added successfully!"), 1500);
+}
+
+function scheduleTaxCalendar() { scheduleFIRECalendar(); }
+function scheduleXrayCalendar() { scheduleFIRECalendar(); }
+function simulateTaxGmailImport() { showToast("Scanning Form 16s..."); setTimeout(() => showToast("✓ Data Imported!"), 2000); }
+function scanGmailForInvestments() { triggerXrayProcessing(); }
+async function getFireChatAdvice() { sendPredefined(`My FIRE target is ₹2.4Cr, age 30 to 50, SIP ₹38500. Can I optimize?`); document.getElementById('ai-section').scrollIntoView(); }
+
+</script>
+
+</body>
+</html>
